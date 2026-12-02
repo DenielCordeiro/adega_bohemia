@@ -5,7 +5,7 @@
     "main": "index.js",
     "type": "module",
     "scripts": {
-        "dev": "pnpm watch",
+        "dev": "serve dist",
         "build": "pnpm build:ts && pnpm build:sass",
         "build:ts": "tsc",
         "build:sass": "sass src:dist --no-source-map",
@@ -27,6 +27,7 @@
     "devDependencies": {
         "concurrently": "^10.0.7",
         "sass": "^1.108.2",
+        "serve": "^14.2.8",
         "typescript": "^7.0.2"
     }
 }
