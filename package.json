@@ -1,26 +1,32 @@
 {
-  "name": "adega_bohemia",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "type": "module",
-  "scripts": {
-    "build": "tsc",
-    "watch": "tsc --watch"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "packageManager": "pnpm@12.25.1",
-  "devEngines": {
-    "packageManager": {
-      "name": "pnpm",
-      "version": "12.25.1",
-      "onFail": "download"
+    "name": "adega_bohemia",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "type": "module",
+    "scripts": {
+        "dev": "pnpm watch",
+        "build": "pnpm build:ts && pnpm build:sass",
+        "build:ts": "tsc",
+        "build:sass": "sass src:dist --no-source-map",
+        "watch": "concurrently \"pnpm watch:ts\" \"pnpm watch:sass\"",
+        "watch:ts": "tsc --watch",
+        "watch:sass": "sass --watch src:dist"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "packageManager": "pnpm@12.25.1",
+    "devEngines": {
+        "packageManager": {
+            "name": "pnpm",
+            "version": "12.25.1",
+            "onFail": "download"
+        }
+    },
+    "devDependencies": {
+        "concurrently": "^10.0.7",
+        "sass": "^1.108.2",
+        "typescript": "^7.0.2"
     }
-  },
-  "devDependencies": {
-    "sass": "^1.108.2",
-    "typescript": "^7.0.2"
-  }
 }
