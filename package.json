@@ -6,13 +6,14 @@
     "type": "module",
     "scripts": {
         "dev": "serve dist",
-        "copy:index": "cp src/index.html dist/index.html",
-        "build:sass": "sass src:dist --no-source-map",
         "watch": "concurrently \"pnpm watch:ts\" \"pnpm watch:sass\"",
         "watch:sass": "sass --watch src:dist",
         "watch:ts": "tsc --watch",
         "build:ts": "tsc",
-        "build": "pnpm build:ts && pnpm build:sass && pnpm copy:index"
+        "build:sass": "sass src:dist --no-source-map",
+        "copy:index": "cp src/index.html dist/index.html",
+        "copy:pages": "cpy \"src/pages/**/*.html\" dist/pages --parents",
+        "build": "pnpm build:ts && pnpm build:sass && pnpm copy:index && pnpm copy:pages"
     },
     "keywords": [],
     "author": "",
@@ -27,6 +28,7 @@
     },
     "devDependencies": {
         "concurrently": "^10.0.7",
+        "cpy-cli": "^7.0.0",
         "sass": "^1.108.2",
         "serve": "^14.2.8",
         "typescript": "^7.0.2"
