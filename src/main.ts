@@ -1,7 +1,3 @@
-const app = document.getElementById('app');
+import { navigate, Routes } from './router.js';
 
-if (app) {
-    app.innerHTML = `
-        <h1>Adega Bohemia</h1>
-    `;
-}
+navigate(Routes.HOME);

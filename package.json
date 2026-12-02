@@ -6,12 +6,13 @@
     "type": "module",
     "scripts": {
         "dev": "serve dist",
-        "build": "pnpm build:ts && pnpm build:sass",
-        "build:ts": "tsc",
+        "copy:index": "cp src/index.html dist/index.html",
         "build:sass": "sass src:dist --no-source-map",
         "watch": "concurrently \"pnpm watch:ts\" \"pnpm watch:sass\"",
+        "watch:sass": "sass --watch src:dist",
         "watch:ts": "tsc --watch",
-        "watch:sass": "sass --watch src:dist"
+        "build:ts": "tsc",
+        "build": "pnpm build:ts && pnpm build:sass && pnpm copy:index"
     },
     "keywords": [],
     "author": "",
