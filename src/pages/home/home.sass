@@ -1,0 +1,28 @@
+@use '../../sass/colors' as *
+@use '../../sass/sizes' as *
+
+#cards
+    display: flex
+    gap: $space-xl
+
+    .card
+        flex: 1
+        padding: $space-xl
+        border: 1px solid $border
+
+#drinks
+    margin-top: $space-xl
+
+    .drink-highlight
+        padding: $space-xl
+        border: 1px solid $border
+        text-align: center
+
+.carousel
+    display: flex
+    gap: $space-lg
+    overflow-x: auto
+
+    img
+        width: 320px
+        border-radius: .5rem
