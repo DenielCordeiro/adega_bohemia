@@ -1,6 +1,9 @@
 @use '../../sass/colors' as *
 @use '../../sass/sizes' as *
 
+#drinks,#events
+    margin-top: $space-2xl
+
 #cards
     display: flex
     gap: $space-xl
@@ -18,11 +21,26 @@
         border: 1px solid $border
         text-align: center
 
-.carousel
+        button
+            margin-top: $space-md
+            padding: .75rem 1.5rem
+            border: 1px solid $border
+            background: $background
+            cursor: pointer
+
+            &:hover
+                background: $gray-100
+
+#carousel
     display: flex
     gap: $space-lg
     overflow-x: auto
+    padding: $space-md 0
 
     img
         width: 320px
+        height: 220px
+        object-fit: cover
         border-radius: .5rem
+        border: 1px solid $border
+        flex-shrink: 0

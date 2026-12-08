@@ -1,3 +1,6 @@
+import { Home } from "./pages/home/home.js";
+import { Drinks } from "./pages/drinks/drinks.js";
+
 export enum Routes {
     HOME = 'home',
     USERS = 'users',
@@ -18,5 +21,19 @@ export async function navigate(page: Routes) {
 
     if (app) {
         app.innerHTML = html;
+    }
+
+    switch (page) {
+        case Routes.HOME:
+            new Home();
+            break;
+        
+        case Routes.DRINKS:
+            new Drinks();
+            break;
+
+        default: 
+            new Home();
+            break;
     }
 }
