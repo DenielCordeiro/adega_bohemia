@@ -1,4 +1,5 @@
 import { Events } from "../../interfaces/events.interface.js";
+import { navigate, Routes } from '../../router.js';
 
 export class Home {
     eventsData: Events[] = [
@@ -20,7 +21,12 @@ export class Home {
     ]; 
 
     constructor() {
+        this.init();
+    }
+
+    public init(): void {
         this.renderEvents();
+        this.openMenu();
     }
 
     public renderEvents(): void {
@@ -33,5 +39,12 @@ export class Home {
         container.innerHTML = this.eventsData
             .map(event => `<img src="${event.image}" alt="${event.title}">`)
             .join('');
+    }
+
+    public openMenu(): void {
+        document.querySelector('.open-menu-button')?.addEventListener('click', () => {
+            window.location.hash = '#drinks';
+            navigate(Routes.DRINKS);
+        });
     }
 }
