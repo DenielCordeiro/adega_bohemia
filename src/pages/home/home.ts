@@ -24,7 +24,7 @@ export class Home {
         this.init();
     }
 
-    public init(): void {
+    private init(): void {
         this.renderEvents();
         this.openMenu();
     }

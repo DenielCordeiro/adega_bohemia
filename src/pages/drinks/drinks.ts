@@ -54,7 +54,7 @@ export class Drinks {
         this.renderDrinks(DrinkCategory.ALCOHOL);
     }
 
-    private bindEvents(): void {
+    public bindEvents(): void {
 
         const buttons =
             document.querySelectorAll<HTMLButtonElement>(
@@ -84,7 +84,7 @@ export class Drinks {
         });
     }
 
-    private renderDrinks(category: DrinkCategory): void {
+    public renderDrinks(category: DrinkCategory): void {
 
         const container =
             document.getElementById('drinks-list');
