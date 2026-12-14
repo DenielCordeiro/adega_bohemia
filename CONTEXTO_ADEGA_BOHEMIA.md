@@ -52,7 +52,10 @@ adega_bohemia/
 │   │   │   ├── events.html
 │   │   │   ├── events.sass
 │   │   │   └── events.ts
-│   │   └── dashboard/       # planejado
+│   │   └── dashboard/   
+│   │   │   ├── dashboard.html
+│   │   │   ├── dashboard.sass
+│   │   │   └── dashboard.ts    # planejado
 │   ├── interfaces/
 │   │   └── events.interface.ts
 │   ├── services/
