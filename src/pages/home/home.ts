@@ -2,7 +2,7 @@ import { navigate, Routes } from '../../router.js';
 import { Event } from "../../interfaces/event.interface.js";
 import { eventsData } from "../../data/events.data.js";
 
-export class Home {
+export class HomePage {
     private eventsData: Event[] = eventsData;
 
     constructor() {

@@ -1,10 +1,13 @@
-import { Home } from "./pages/home/home.js";
-import { Drinks } from "./pages/drinks/drinks.js";
+import { HomePage } from "./pages/home/home.js";
+import { DrinksPage } from "./pages/drinks/drinks.js";
+import { EventsPage } from "./pages/events/events.js";
+import { DashboardPage } from "./pages/dashboard/dashboard.js";
 
 export enum Routes {
     HOME = 'home',
     USERS = 'users',
     DRINKS = 'drinks',
+    EVENTS = 'events',
     DASHBOARD = 'dashboard'
 }
 
@@ -25,15 +28,23 @@ export async function navigate(page: Routes) {
 
     switch (page) {
         case Routes.HOME:
-            new Home();
+            new HomePage();
             break;
         
         case Routes.DRINKS:
-            new Drinks();
+            new DrinksPage();
+            break;
+
+        case Routes.EVENTS:
+            new EventsPage();
+            break;
+
+        case Routes.DASHBOARD:
+            new DashboardPage();
             break;
 
         default: 
-            new Home();
+            new HomePage();
             break;
     }
 }

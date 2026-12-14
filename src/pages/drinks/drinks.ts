@@ -1,7 +1,7 @@
 import { Drink, DrinkCategory } from '../../interfaces/drink.interface.js'
 import { drinksData } from '../../data/drinks.data.js'
 
-export class Drinks {
+export class DrinksPage {
 
     private drinksData: Drink[] = drinksData;
 
