@@ -7,13 +7,16 @@ function handleRoute(): void {
     const hash = window.location.hash.replace('#', '');
 
     switch (hash) {
+        case Routes.HOME:
+            navigate(Routes.HOME);
+            break;
 
         case Routes.DRINKS:
             navigate(Routes.DRINKS);
             break;
 
-        case Routes.USERS:
-            navigate(Routes.USERS);
+        case Routes.EVENTS:
+            navigate(Routes.EVENTS);
             break;
 
         case Routes.DASHBOARD:
