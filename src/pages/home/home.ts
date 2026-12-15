@@ -1,30 +1,15 @@
-import { Events } from "../../interfaces/events.interface.js";
 import { navigate, Routes } from '../../router.js';
+import { Event } from "../../interfaces/event.interface.js";
+import { eventsData } from "../../data/events.data.js";
 
-export class Home {
-    eventsData: Events[] = [
-        {
-            _id: '1',
-            title: 'Evento 1',
-            image: 'https://picsum.photos/id/1060/400/250'
-        },
-        {
-            _id: '2',
-            title: 'Evento 2',
-            image: 'https://picsum.photos/id/292/400/250'
-        },
-        {
-            _id: '3',
-            title: 'Evento 3',
-            image: 'https://picsum.photos/id/431/400/250'
-        }
-    ]; 
+export class HomePage {
+    private eventsData: Event[] = eventsData;
 
     constructor() {
         this.init();
     }
 
-    public init(): void {
+    private init(): void {
         this.renderEvents();
         this.openMenu();
     }
