@@ -1,0 +1,58 @@
+@use '../../sass/colors' as *
+@use '../../sass/sizes' as *
+@use '../../sass/display' as *
+
+.dashboard-layout
+    display: grid
+    grid-template-columns: 250px minmax(0, 1fr)
+    min-height: 70vh
+    border: 1px solid $border
+
+    +tablet
+        grid-template-columns: 200px minmax(0, 1fr)
+
+    +mobile
+        grid-template-columns: 1fr
+
+.dashboard-sidebar
+    background: $gray-100
+    border-right: 1px solid $border
+    padding: $space-lg
+
+    +mobile
+        border-right: none
+        border-bottom: 1px solid $border
+
+    h2
+        font-size: 1.2rem
+        margin-bottom: $space-xl
+
+    nav
+        display: flex
+        flex-direction: column
+        gap: $space-sm
+
+        button
+            width: 100%
+            padding: $space-md
+            border: none
+            background: transparent
+            color: $text
+            text-align: left
+            cursor: pointer
+            font: inherit
+            border-radius: .25rem
+
+            &:hover
+                background: $gray-200
+
+            &:focus-visible
+                outline: 2px solid $gray-900
+                outline-offset: 2px
+
+.dashboard-content
+    min-width: 0
+    padding: $space-xl
+
+    +mobile
+        padding: $space-md
