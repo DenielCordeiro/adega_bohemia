@@ -1,9 +1,10 @@
 @use '../sass/colors' as *
 @use '../sass/sizes' as *
+@use '../sass/display' as *
 
 *
-    margin: 0px
-    padding: 0px
+    margin: 0
+    padding: 0
     box-sizing: border-box
 
 body
@@ -14,12 +15,21 @@ body
     color: $text
     font-family: Arial, sans-serif
 
+// =========================
+// HEADER
+// =========================
+
+#header
+    position: relative
+    z-index: 100
+
 .nav
     display: flex
     justify-content: space-between
     align-items: center
     padding: $space-md $space-xl
     border-bottom: 1px solid $border
+    background: $header-background
 
 .nav__logo h1
     font-size: $space-lg
@@ -28,17 +38,126 @@ body
     display: flex
     gap: $space-lg
 
-.nav__links a
-    color: $text
-    text-decoration: none
-    font-weight: 500
+    a
+        color: $text
+        text-decoration: none
+        font-weight: 500
 
-.nav__links a:hover
-    text-decoration: underline
+        &:hover
+            text-decoration: underline
+
+// =========================
+// BOTÃO HAMBÚRGUER
+// =========================
+
+.nav__toggle
+    display: none
+    flex-direction: column
+    justify-content: center
+    gap: 5px
+    width: 44px
+    height: 44px
+    padding: 10px
+    border: 1px solid $border
+    border-radius: .25rem
+    background: $background
+    cursor: pointer
+    z-index: 103
+
+    span
+        display: block
+        width: 100%
+        height: 2px
+        background: $text
+        transition: transform .2s ease, opacity .2s ease
+
+    &:focus-visible
+        outline: 2px solid $gray-900
+        outline-offset: 3px
+
+// =========================
+// FUNDO DO MENU
+// =========================
+
+.nav__overlay
+    display: none
+
+// =========================
+// TABLET E MOBILE
+// =========================
+
+@media (max-width: 1199px)
+
+    .nav
+        padding: $space-md
+
+    .nav__toggle
+        display: flex
+
+    .nav__links
+        position: fixed
+        top: 0
+        right: 0
+        width: min(320px, 85vw)
+        height: 100vh
+        height: 100dvh
+        padding: 90px $space-xl $space-xl
+        background: $header-background
+        border-left: 1px solid $border
+        display: flex
+        flex-direction: column
+        gap: $space-xl
+        z-index: 102
+        transform: translateX(100%)
+        visibility: hidden
+        transition: transform .3s ease, visibility .3s ease
+        overflow-y: auto
+
+        a
+            font-size: 1.1rem
+
+    .nav__overlay
+        position: fixed
+        inset: 0
+        background: rgba($black, .55)
+        z-index: 101
+
+    // MENU ABERTO
+
+    .nav--open
+
+        .nav__links
+            transform: translateX(0)
+            visibility: visible
+
+        .nav__overlay
+            display: block
+
+        .nav__toggle
+
+            span:nth-child(1)
+                transform: translateY(7px) rotate(45deg)
+
+            span:nth-child(2)
+                opacity: 0
+
+            span:nth-child(3)
+                transform: translateY(-7px) rotate(-45deg)
+
+// =========================
+// CONTEÚDO PRINCIPAL
+// =========================
 
 #app
     flex: 1
     padding: $space-xl
+
+    +mobile
+        padding: $space-md
+
+// =========================
+// FOOTER
+// =========================
 
 #footer
     border-top: 1px solid $border

@@ -18,18 +18,28 @@
     <body>
 
         <header id="header">
-            <nav class="nav">
+            <nav class="nav" aria-label="Navegação principal">
+
                 <div class="nav__logo">
-                    <h1>Título</h1>
+                    <h1>Adega Bohemia</h1>
                 </div>
 
-                <div class="nav__links">
+                <div class="nav__links" id="nav-links">
                     <a href="#home">Início</a>
                     <a href="#drinks">Bebidas</a>
                     <a href="#events">Eventos</a>
                     <a href="#dashboard">Painel de Controle</a>
                 </div>
+
+                <button type="button" class="nav__toggle" id="nav-toggle" aria-label="Abrir menu" aria-controls="nav-links" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
             </nav>
+
+            <div class="nav__overlay" id="nav-overlay"></div>
         </header>
 
         <main id="app"></main>
