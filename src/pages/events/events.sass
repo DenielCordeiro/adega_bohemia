@@ -1,0 +1,205 @@
+@use '../../sass/colors' as *
+@use '../../sass/sizes' as *
+@use '../../sass/display' as *
+
+// =========================
+// CABEÇALHO
+// =========================
+
+.events-header
+    text-align: center
+    padding: $space-2xl $space-md
+
+    h1
+        color: $text
+        margin-bottom: $space-sm
+
+    p
+        color: $gray-500
+
+
+// =========================
+// PRÓXIMO EVENTO
+// =========================
+
+#next-event
+    margin-top: $space-xl
+
+    h2
+        margin-bottom: $space-lg
+
+    .next-event-card
+        display: grid
+        grid-template-columns: 1fr 1fr
+        gap: $space-xl
+        border: 1px solid $border
+        border-radius: .5rem
+        overflow: hidden
+
+        +tablet
+            grid-template-columns: 1fr
+
+        +mobile
+            grid-template-columns: 1fr
+
+    .next-event-image
+        width: 100%
+        height: 320px
+        object-fit: cover
+
+        +mobile
+            height: 220px
+
+    .next-event-info
+        padding: $space-xl
+        display: flex
+        flex-direction: column
+        justify-content: center
+        gap: $space-md
+
+        +mobile
+            padding: $space-md
+
+    .next-event-date
+        color: $gray-500
+        font-weight: 600
+
+
+// =========================
+// EVENTOS REALIZADOS
+// =========================
+
+#past-events
+    margin-top: $space-2xl
+
+    h2
+        margin-bottom: $space-lg
+
+
+#events-gallery
+    display: grid
+    grid-template-columns: repeat(3, minmax(0, 1fr))
+    gap: $space-lg
+
+    +tablet
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+
+    +mobile
+        grid-template-columns: 1fr
+
+
+// =========================
+// CARDS DOS EVENTOS
+// =========================
+
+.event-card
+    display: flex
+    flex-direction: column
+    padding: 0
+    border: 1px solid $border
+    border-radius: .5rem
+    background: $background
+    text-align: left
+    cursor: pointer
+    overflow: hidden
+    font: inherit
+    color: $text
+    transition: transform .2s ease, box-shadow .2s ease
+
+    &:hover
+        transform: translateY(-4px)
+        box-shadow: 0 8px 20px rgba($black, .08)
+
+    &:focus-visible
+        outline: 2px solid $gray-900
+        outline-offset: 3px
+
+    .event-card-image
+        width: 100%
+        height: 220px
+        object-fit: cover
+
+    .event-card-info
+        padding: $space-md
+
+        h3
+            margin-bottom: $space-sm
+
+        p
+            color: $gray-500
+
+
+// =========================
+// MODAL DO ÁLBUM
+// =========================
+
+#event-dialog
+    width: min(900px, calc(100% - 2rem))
+    max-height: 85vh
+    margin: auto
+    padding: $space-xl
+    border: 1px solid $border
+    border-radius: .5rem
+    background: $background
+    color: $text
+    overflow-y: auto
+
+    &::backdrop
+        background: rgba($black, .7)
+
+    +mobile
+        padding: $space-md
+
+    .dialog-header
+        display: flex
+        justify-content: space-between
+        align-items: center
+        gap: $space-md
+        margin-bottom: $space-md
+
+        h2
+            margin: 0
+
+    #close-event-dialog
+        border: 1px solid $border
+        background: $background
+        padding: $space-sm $space-md
+        border-radius: .25rem
+        cursor: pointer
+        font-size: 1.25rem
+
+        &:hover
+            background: $gray-100
+
+        &:focus-visible
+            outline: 2px solid $gray-900
+            outline-offset: 2px
+
+    #dialog-event-date
+        color: $gray-500
+        margin-bottom: $space-lg
+
+
+// =========================
+// FOTOGRAFIAS DO ÁLBUM
+// =========================
+
+#dialog-event-photos
+    display: grid
+    grid-template-columns: repeat(3, minmax(0, 1fr))
+    gap: $space-md
+
+    +tablet
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+
+    +mobile
+        grid-template-columns: 1fr
+
+    .event-photo
+        width: 100%
+        height: 200px
+        object-fit: cover
+        border-radius: .25rem
+
+        +mobile
+            height: auto
