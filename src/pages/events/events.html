@@ -20,7 +20,11 @@
     <div class="dialog-header">
         <h2 id="dialog-event-title"></h2>
 
-        <button type="button" id="close-event-dialog" aria-label="Fechar álbum">
+        <button
+            type="button"
+            id="close-event-dialog"
+            aria-label="Fechar álbum"
+        >
             ✕
         </button>
     </div>
@@ -30,3 +34,53 @@
     <div id="dialog-event-photos"></div>
 
 </dialog>
+
+<!-- TEMPLATE: PRÓXIMO EVENTO -->
+
+<template id="next-event-template">
+
+    <article class="next-event-card">
+
+        <img class="next-event-image" alt="">
+
+        <div class="next-event-info">
+
+            <h3 class="next-event-title"></h3>
+
+            <p class="next-event-date"></p>
+
+            <p class="next-event-description"></p>
+
+        </div>
+
+    </article>
+
+</template>
+
+<!-- TEMPLATE: EVENTOS REALIZADOS -->
+
+<template id="event-card-template">
+
+    <button type="button" class="event-card">
+
+        <img class="event-card-image" alt="" loading="lazy">
+
+        <div class="event-card-info">
+
+            <h3 class="event-card-title"></h3>
+
+            <p class="event-card-date"></p>
+
+        </div>
+
+    </button>
+
+</template>
+
+<!-- TEMPLATE: FOTOGRAFIAS -->
+
+<template id="event-photo-template">
+
+    <img class="event-photo" alt="" loading="lazy">
+
+</template>
